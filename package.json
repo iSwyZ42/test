@@ -1,0 +1,26 @@
+{
+  "name": "monorepo-turbo-next14-nest10",
+  "version": "1.0.0",
+  "description": "Production-ready monorepo with Turbo, Next.js 14, NestJS 10, PostgreSQL, Redis, and Stripe",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "echo 'Use: npm run dev:backend or npm run dev:frontend'",
+    "dev:backend": "cd apps/backend && npm run dev",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "build": "echo 'Individual builds: npm run build:backend or npm run build:frontend'",
+    "docker:up": "docker-compose up -d postgres redis",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "stripe:listen": "stripe listen --forward-to localhost:3001/payments/webhook"
+  },
+  "devDependencies": {
+    "turbo": "^1.10.7",
+    "prettier": "^3.0.0",
+    "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=11.0.0"
+  }
+}
